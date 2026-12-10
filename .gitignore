@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.DS_Store
+DerivedData/
+*.xcuserstate
+*.p12
+*.mobileprovision
+*.pem
+*.key
+health-data/
