@@ -11,3 +11,5 @@ DerivedData/
 *.pem
 *.key
 health-data/
+
+out/
