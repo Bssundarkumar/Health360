@@ -18,3 +18,7 @@ The existing Supabase `public.glucose_readings` stores `id`, `recorded_at` (uniq
 - Keep the existing static prototype untouched while the new UI matures. The sample-only app prevents accidental connection to sensitive records before access tests.
 - Prefer native HealthKit sync for ongoing collection. Health exports may be an optional backfill but do not replace sync.
 - Production access changes remain a proposal until ingestion identity, intended owner, signup settings, grants, deployed clients, impact and rollback are verified. The repository's existing `supabase/owner-access.sql` is a draft, not an applied or approved migration.
+
+## iPhone preview
+
+The first SwiftUI app under `ios/` reads a selected registry of HealthKit quantities and a daily step statistic on device. It does not persist, transmit or synchronize these results. It treats empty HealthKit results as ambiguous and displays sample dates and sources. Sleep and workouts need their own models and deduplication rules. Next, design the authenticated transport, ownership, synchronization checkpoints, deletion reconciliation and a reviewed migration before connecting this app to the dashboard.
