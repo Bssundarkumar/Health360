@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { inWindow, summary } from '../lib/glucose.ts';
+const end = Date.parse('2026-01-01T12:00:00Z');
+const row = (time, value) => ({ recorded_at: time, glucose_mg_dl: value, trend_arrow: null, source: 'test' });
+const data = [row('2026-01-01T12:00:00Z', 140), row('2026-01-01T09:00:00Z', 100), row('2026-01-01T08:59:59Z', 80), row('2026-01-01T12:00:01Z', 150)];
+const selected = inWindow(data, 3, end);
+assert.equal(selected.length, 2);
+assert.deepEqual(summary(selected), { average: 120, min: 100, max: 140, count: 2 });
+assert.equal(summary([]), null);
+assert.equal(inWindow([], 24, end).length, 0);
+console.log('Glucose window and sample-summary checks passed.');
