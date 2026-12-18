@@ -13,3 +13,5 @@ DerivedData/
 health-data/
 
 out/
+
+*.tsbuildinfo

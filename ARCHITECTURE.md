@@ -2,7 +2,7 @@
 
 ## Phase 1 and current state
 
-The `dashboard/` Next.js application is a synthetic-only UI preview. `web/index.html` is the pre-existing static glucose prototype and remains intact. The demo has no backend connection or authentication and must not be deployed as a live health dashboard. ECharts renders the sample glucose series; the UI uses Tailwind and custom CSS. shadcn/ui components are planned but not installed yet.
+The `dashboard/` Next.js application has a synthetic overview and a separate owner sign-in view for glucose. `web/index.html` is the pre-existing static glucose prototype and remains intact. The overview remains a demo; the private view reads Supabase after owner authentication. End-to-end owner sign-in still needs verification. ECharts renders the sample glucose series; the UI uses Tailwind and custom CSS. shadcn/ui components are planned but not installed yet.
 
 The existing Supabase `public.glucose_readings` stores `id`, `recorded_at` (unique), `glucose_mg_dl`, `trend_arrow`, `source`, and `created_at`. There is no owner column. Its LibreLinkUp ingestion implementation and execution identity are not in this repository and require investigation before access changes. Existing records and ingestion must be preserved.
 

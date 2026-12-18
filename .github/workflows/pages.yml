@@ -26,6 +26,8 @@ jobs:
         working-directory: dashboard
         env:
           GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_SUPABASE_URL: https://mtixqgoifyajrnerguec.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_yfKbXcogVd8yZ8VYQ6CTWw_yYAfM6he
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dashboard/out
