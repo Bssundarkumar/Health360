@@ -30,5 +30,5 @@ export function PrivateGlucoseChart({ readings, hours, end }: { readings: Readin
     observer.observe(ref.current);
     return () => { observer.disconnect(); chart.dispose(); };
   }, [readings, hours, end]);
-  return <div ref={ref} className="live-chart" role="img" aria-label={`Glucose chart showing ${readings.length} readings over the last ${hours} hours. Gaps in readings are not connected.`} />;
+  return <div ref={ref} className="live-chart" role="img" aria-label={`Glucose chart showing ${readings.length} readings over the last ${hours >= 720 ? `${hours / 24} days` : `${hours} hours`}. Gaps in readings are not connected.`} />;
 }

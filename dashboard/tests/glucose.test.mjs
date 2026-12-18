@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { inWindow, summary } from '../lib/glucose.ts';
+import { inWindow, readAllPages, summary } from '../lib/glucose.ts';
 const end = Date.parse('2026-01-01T12:00:00Z');
 const row = (time, value) => ({ recorded_at: time, glucose_mg_dl: value, trend_arrow: null, source: 'test' });
 const data = [row('2026-01-01T12:00:00Z', 140), row('2026-01-01T09:00:00Z', 100), row('2026-01-01T08:59:59Z', 80), row('2026-01-01T12:00:01Z', 150)];
@@ -9,3 +9,13 @@ assert.deepEqual(summary(selected), { average: 120, min: 100, max: 140, count: 2
 assert.equal(summary([]), null);
 assert.equal(inWindow([], 24, end).length, 0);
 console.log('Glucose window and sample-summary checks passed.');
+
+const pages = [[row('2026-01-01T12:00:00Z', 120), row('2026-01-01T11:00:00Z', 110)], [row('2026-01-01T10:00:00Z', 100)], []];
+let calls = 0;
+const paged = await readAllPages(async cursor => { if (calls === 1) assert.equal(cursor, '2026-01-01T11:00:00Z'); if (calls === 2) assert.equal(cursor, '2026-01-01T10:00:00Z'); return pages[calls++]; }, () => false);
+assert.equal(paged.length, 3);
+assert.equal(calls, 3);
+assert.deepEqual(await readAllPages(async () => pages[0], () => true), []);
+await assert.rejects(() => readAllPages(async () => pages[0], () => false), /pagination cursor/);
+await assert.rejects(() => readAllPages(async () => { throw new Error('offline'); }, () => false), /offline/);
+console.log('Cursor pagination, cancellation, and error checks passed.');
