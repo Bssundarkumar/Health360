@@ -7,16 +7,20 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:rls": "node tests/owner-policy.mjs"
+    "test:rls": "node tests/owner-policy.mjs",
+    "lint": "eslint .",
+    "test:glucose": "node --experimental-strip-types tests/glucose.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/postcss": "^4.1.0",
+    "clsx": "^2.1.1",
     "echarts": "^6.1.0",
     "lucide-react": "^0.468.0",
     "next": "^16.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.7.3",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
@@ -24,6 +28,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^5.8.0"
   }
 }

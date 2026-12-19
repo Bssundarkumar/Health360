@@ -22,3 +22,9 @@ The existing Supabase `public.glucose_readings` stores `id`, `recorded_at` (uniq
 ## iPhone preview
 
 The first SwiftUI app under `ios/` reads a selected registry of HealthKit quantities and a daily step statistic on device. It does not persist, transmit or synchronize these results. It treats empty HealthKit results as ambiguous and displays sample dates and sources. Sleep and workouts need their own models and deduplication rules. Next, design the authenticated transport, ownership, synchronization checkpoints, deletion reconciliation and a reviewed migration before connecting this app to the dashboard.
+
+## Redesign feature branch
+
+The redesign keeps the existing Next.js static export and GitHub Pages base path: replacing it with Vite would be a framework migration with deployment and authentication risk, so it is deferred. The demo overview uses a locally adapted shadcn/ui Card, Tailwind utilities, scoped theme tokens, Lucide icons and lazy-loaded ECharts. Presentation state and fictional examples stay in the browser; widget order, visibility and appearance are saved as browser-only preferences. The authenticated `/private/` route and Supabase data layer remain unchanged. The demo does not fetch real health data or send it to an AI provider. CSS and requestAnimationFrame provide selective motion without adding overlapping animation libraries; reduced-motion is respected.
+
+The overview's other sections are demo/empty states, not implemented health modules. User-specific data, sync, AI insights, full customization and server-side analytics require separate implementation and security review. Read-only schema inspection confirmed the existing glucose table and RLS; no production changes were made in this phase.
