@@ -40,7 +40,7 @@ private struct GlucoseView: View {
             VStack(alignment: .leading, spacing: 6) {
                 DemoHeader(title: "Glucose", icon: "drop.fill", accent: glucoseRed)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("112").font(.system(size: 43, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(glucoseRed)
+                    Text("112").font(.system(size: 43, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Color(red: 1, green: 0.96, blue: 0.95))
                     Text("mg/dL").font(.system(size: 10)).foregroundStyle(.secondary)
                 }.accessibilityLabel("Sample glucose, 112 milligrams per deciliter")
                 Text("EXAMPLE READING").font(.system(size: 9, weight: .bold)).foregroundStyle(glucoseRed)
