@@ -34,30 +34,41 @@ private struct DemoHeader: View {
 }
 
 private struct GlucoseView: View {
-    private let points: [CGFloat] = [0.62, 0.56, 0.60, 0.41, 0.26, 0.38, 0.48, 0.43, 0.35, 0.46, 0.52, 0.48]
+    private let points: [CGFloat] = [0.72, 0.61, 0.68, 0.43, 0.25, 0.38, 0.55, 0.46, 0.34, 0.47, 0.55, 0.39]
+    private let card = Color(red: 0.18, green: 0.20, blue: 0.25)
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 7) {
                 DemoHeader(title: "Glucose", icon: "drop.fill", accent: glucoseRed)
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("112").font(.system(size: 43, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(Color(red: 1, green: 0.96, blue: 0.95))
-                    Text("mg/dL").font(.system(size: 10)).foregroundStyle(.secondary)
-                }.accessibilityLabel("Sample glucose, 112 milligrams per deciliter")
-                Text("EXAMPLE READING").font(.system(size: 9, weight: .bold)).foregroundStyle(glucoseRed)
-                GeometryReader { geometry in
-                    ZStack {
-                        RoundedRectangle(cornerRadius: 8).fill(glucoseRed.opacity(0.07))
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Glucose").font(.system(size: 11, weight: .semibold))
+                        Spacer()
+                        Image(systemName: "drop.fill").foregroundStyle(glucoseRed)
+                    }
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text("112").font(.system(size: 34, weight: .bold, design: .rounded)).monospacedDigit()
+                        Text("mg/dL").font(.system(size: 9)).foregroundStyle(.secondary)
+                    }.accessibilityLabel("Sample glucose, 112 milligrams per deciliter")
+                    Text("Example reading").font(.system(size: 9)).foregroundStyle(.secondary)
+                }.padding(10).frame(maxWidth: .infinity, alignment: .leading).background(card, in: RoundedRectangle(cornerRadius: 14))
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text("Blood sugar").fontWeight(.semibold)
+                        Spacer()
+                        Text("3 hours").foregroundStyle(.secondary)
+                    }.font(.system(size: 9))
+                    GeometryReader { geometry in
                         Path { path in
                             for index in points.indices {
                                 let x = geometry.size.width * CGFloat(index) / CGFloat(points.count - 1)
                                 let point = CGPoint(x: x, y: geometry.size.height * points[index])
                                 if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
                             }
-                        }.stroke(glucoseRed, style: StrokeStyle(lineWidth: 2.3, lineCap: .round, lineJoin: .round))
-                    }
-                }.frame(height: 37).accessibilityLabel("Illustrative sample glucose graph")
-                HStack { Text("3 hours"); Spacer(); Text("Sample data") }
-                    .font(.system(size: 9)).foregroundStyle(.secondary)
+                        }.stroke(glucoseRed, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+                    }.frame(height: 31).accessibilityLabel("Illustrative sample glucose graph")
+                    HStack { Text("3h ago"); Spacer(); Text("Now") }.font(.system(size: 8)).foregroundStyle(.secondary)
+                }.padding(10).background(card, in: RoundedRectangle(cornerRadius: 14))
             }.padding(.horizontal, 2)
         }
     }
