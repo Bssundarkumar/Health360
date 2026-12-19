@@ -1,6 +1,7 @@
 import SwiftUI
 
 private let mint = Color(red: 0.39, green: 0.83, blue: 0.69)
+private let glucoseRed = Color(red: 0.95, green: 0.46, blue: 0.47)
 private let lilac = Color(red: 0.73, green: 0.67, blue: 0.92)
 private let lime = Color(red: 0.73, green: 0.87, blue: 0.43)
 
@@ -37,22 +38,22 @@ private struct GlucoseView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 6) {
-                DemoHeader(title: "Glucose", icon: "drop.fill", accent: mint)
+                DemoHeader(title: "Glucose", icon: "drop.fill", accent: glucoseRed)
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
-                    Text("112").font(.system(size: 43, weight: .semibold, design: .rounded)).monospacedDigit()
+                    Text("112").font(.system(size: 43, weight: .semibold, design: .rounded)).monospacedDigit().foregroundStyle(glucoseRed)
                     Text("mg/dL").font(.system(size: 10)).foregroundStyle(.secondary)
                 }.accessibilityLabel("Sample glucose, 112 milligrams per deciliter")
-                Text("EXAMPLE READING").font(.system(size: 9, weight: .bold)).foregroundStyle(mint)
+                Text("EXAMPLE READING").font(.system(size: 9, weight: .bold)).foregroundStyle(glucoseRed)
                 GeometryReader { geometry in
                     ZStack {
-                        RoundedRectangle(cornerRadius: 8).fill(mint.opacity(0.07))
+                        RoundedRectangle(cornerRadius: 8).fill(glucoseRed.opacity(0.07))
                         Path { path in
                             for index in points.indices {
                                 let x = geometry.size.width * CGFloat(index) / CGFloat(points.count - 1)
                                 let point = CGPoint(x: x, y: geometry.size.height * points[index])
                                 if index == 0 { path.move(to: point) } else { path.addLine(to: point) }
                             }
-                        }.stroke(mint, style: StrokeStyle(lineWidth: 2.3, lineCap: .round, lineJoin: .round))
+                        }.stroke(glucoseRed, style: StrokeStyle(lineWidth: 2.3, lineCap: .round, lineJoin: .round))
                     }
                 }.frame(height: 37).accessibilityLabel("Illustrative sample glucose graph")
                 HStack { Text("3 hours"); Spacer(); Text("Sample data") }
